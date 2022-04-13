@@ -9,3 +9,6 @@
 
 **class warfare**
 - makes use of player_spawn therefore wont work
+
+**freak fortress 2*
+- makes use of player_spawn therefore wont work
