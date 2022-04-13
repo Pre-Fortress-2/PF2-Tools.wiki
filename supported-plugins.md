@@ -1,8 +1,8 @@
 ## Tested
 - plugins that need to be tested
 ## Working
-**plugin name**
-- any weird traits
+**fast respawn**
+- works perfectly
 ## Broken
-**plugin name**
-- reason doesn’t work
+**uberspawn**
+- the "player_spawn" event is broken, therefore it never applies the condition. ever.
