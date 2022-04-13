@@ -6,3 +6,5 @@
 ## Broken
 **uberspawn**
 - the "player_spawn" event is broken, therefore it never applies the condition. ever.
+**classwarfare**
+- makes use of player_spawn therefore wont work
