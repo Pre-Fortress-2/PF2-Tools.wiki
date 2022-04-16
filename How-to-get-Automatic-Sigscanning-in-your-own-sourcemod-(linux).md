@@ -16,4 +16,4 @@ there you go, now all thats needed for plugin devs to do is a little
 
 and find the function names inside the objdump file
 
-ill explain more in part 2 where you actually make the gamedata file
+ill explain more in [part 2](https://github.com/dangreene0/PF2-Tools/wiki/Making-the-gamedata-file-using-Automatic-Sigscanning-(linux)) where you actually make the gamedata file
