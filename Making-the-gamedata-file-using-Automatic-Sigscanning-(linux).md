@@ -1,6 +1,6 @@
-if the mod you're playing has symbol names, you can take advantage of a neat sourcemod feature that automatically gets the sigs for you
+If the Source Mod you're developing for, has function or symbol names, you can take advantage of a neat Source Mod feature that automatically gets the signatures for you.
 
-heres an example
+Here's an example:
 
 ```
 "Games"
@@ -19,13 +19,51 @@ heres an example
   }
 }
 ```
+## Making a gamedata file
+In the directory ``sourcemod/gamedata/`` make a file called ``abbrievation-of-your-mod.txt``
+- For Pre-Fortress 2 we use ``pf2.txt``
+- For Team Fortress 2 Classic they use ``tf2c.txt``
 
-to get the function name you need to do
+**The format should look like this:**
+```
+"Games"
+{
+  "abbrievation-of-your-mod"
+  {
+    "Signatures"
+    {
+
+    }
+  {
+{
+```
+**This should also be the same library name you use for making source mods like from the example on the [PF2-Tools usage section](https://github.com/dangreene0/PF2-Tools)**
+## Retrieving the function names
+To get function names you must first do a binary dump by doing the following command on Linux
 
 `objdump -d server.so > server.so.objdump`
 
-and look for the function name you want inside of the objdump file with a text editor
+Open the ``.objdump`` file with a text editor and look for the function names you want to use. 
 
-once you find it copy its name, place an @ symbol before it, and put it in place of the signature
+## Adding the function names for Linux/Mac/Posix
+Once you find the function, copy and paste its name into the signature's area.
 
-additional reading: https://wiki.alliedmods.net/SDKTools_(SourceMod_Scripting)
+Write an `@` followed by pasting in the signature.
+- **Make sure it follows this structure below**
+```
+"Signatures"
+    {
+      "FunctioNameYouWant"
+      {
+        "library" "server"
+        "windows" "\x56\x8B\xF1\x8B\x06\xFF\x90*\x04\x00\x00\x8B\x86*\x0D\x00"
+        "linux"   "@_ZN9CCSPlayer12FunctioNameYouWantEv"
+      }
+      "SomeOtherFunction"
+      {
+        "junkData" "dataJunk"
+      }
+    }
+```
+### Additional reading
+https://wiki.alliedmods.net/SDKTools_(SourceMod_Scripting)
