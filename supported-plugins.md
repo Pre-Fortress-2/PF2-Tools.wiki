@@ -1,14 +1,18 @@
-## Tested
-- plugins that need to be tested
 ## Working
-**fast respawn**
-- works perfectly
+
+- **Fast Respawn**
+  - "player_spawn" now supported
+
+- **Uberspawn**
+  - "player_spawn" now supported
+
+- **Class warfare**
+  - "player_spawn" now supported
+
+- **Freak Fortress 2**
+  - "player_spawn" now supported
+
 ## Broken
-**uberspawn**
-- the "player_spawn" event is broken, therefore it never applies the condition. ever.
-
-**class warfare**
-- makes use of player_spawn therefore wont work
-
-**freak fortress 2**
-- makes use of player_spawn therefore wont work
+- N/A
+## Need to be tested
+- N/A
