@@ -1,5 +1,5 @@
-## Issue - RandomVector is broken on Linux bins with symbols
-If your codebase utilizes the `RandomVector` function to create random vector values, they will break on Linux servers compiled with symbols. This is because this function uses the `rand` function to generate random values, which is calculated differently on g++, Linux's compiler, compared to MSVC, Windows's compiler for this project. If a Linux user joins a Windows server however this will not be an issue.
+## Issue - RandomVector is broken on Linux binaries compiled with symbols
+If your codebase utilizes the `RandomVector` function to create random vector values, they will break on Linux servers that compiled with symbols. This is because this function uses the `rand` function to generate random values, which is calculated differently on g++, Linux's compiler, compared to MSVC, Windows's compiler for this project. If a Linux user joins a Windows server however this will not be an issue.
 
 I am going to show you how to fix this via an example.
 
