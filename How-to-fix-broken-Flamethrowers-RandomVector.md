@@ -4,7 +4,7 @@ If your codebase (it most likely does) utilizes `RandomVector` to create random 
 However I am going to show you how to fix this via an example.
 
 In this example, the flamethrower code used `RanomVector` to send the flames in random directions.
-If we replace `RancomVector` with `::RandomFloat`
+If we replace `RandomVector` with `::RandomFloat`
 
 **Before:**
 ```cpp
