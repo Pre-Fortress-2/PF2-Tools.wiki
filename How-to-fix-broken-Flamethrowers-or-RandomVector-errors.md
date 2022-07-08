@@ -1,9 +1,9 @@
-## Issue - Linux breaks RandomVector
-If your codebase (it most likely does) utilizes `RandomVector` to create random values for weapons, they will break on Linux clients and servers. If a Linux user joins a Windows server however this will not be an issue.
+## Issue - RandomVector is broken on Linux
+If your codebase (it most likely does) utilizes the `RandomVector` function to create random vector values, they will break on Linux servers. This is because the function uses the `rand` function, which is calculated differently on g++, Linux's compiler, compared to MSVC, Windows's compiler for this project. If a Linux user joins a Windows server however this will not be an issue.
 
-However I am going to show you how to fix this via an example.
+I am going to show you how to fix this via an example.
 
-In this example, the flamethrower code used `RanomVector` to send the flames in random directions.
+In this example, the flamethrower code used `RandomVector` to have the flames come out slightly offset so they look natural.
 If we replace `RandomVector` with `::RandomFloat`
 
 **Before:**
@@ -29,7 +29,6 @@ float min = -velocity * tf_flamethrower_vecrand.GetFloat();
 float max = velocity * tf_flamethrower_vecrand.GetFloat();
 
 pFlame->m_vecBaseVelocity = vecForward * velocity;
-// RandomVector does not allow the flame entities to be spawned properly on linux, due to it using rand()
 pFlame->m_vecBaseVelocity += Vector( ::RandomFloat( min, max ), ::RandomFloat( min, max ), ::RandomFloat( min, max ) );
 pFlame->m_vecAttackerVelocity = pOwner->GetOwnerEntity()->GetAbsVelocity();
 
