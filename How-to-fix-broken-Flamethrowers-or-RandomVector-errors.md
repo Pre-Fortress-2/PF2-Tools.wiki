@@ -1,9 +1,9 @@
-## Issue - RandomVector is broken on Linux
-If your codebase (it most likely does) utilizes the `RandomVector` function to create random vector values, they will break on Linux servers. This is because the function uses the `rand` function, which is calculated differently on g++, Linux's compiler, compared to MSVC, Windows's compiler for this project. If a Linux user joins a Windows server however this will not be an issue.
+## Issue - RandomVector is broken on Linux bins with symbols
+If your codebase utilizes the `RandomVector` function to create random vector values, they will break on Linux servers compiled with symbols. This is because the function uses the `rand` function, which is calculated differently on g++, Linux's compiler, compared to MSVC, Windows's compiler for this project. If a Linux user joins a Windows server however this will not be an issue.
 
 I am going to show you how to fix this via an example.
 
-In this example, the flamethrower code used `RandomVector` to have the flames come out slightly offset so they look natural.
+In this example, the flamethrower code used `RandomVector` to have the flames come out slightly offset so they look more natural.
 If we replace `RandomVector` with `::RandomFloat`
 
 **Before:**
