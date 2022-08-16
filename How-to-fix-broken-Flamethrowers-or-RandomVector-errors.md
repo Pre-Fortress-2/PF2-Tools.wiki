@@ -38,4 +38,4 @@ pFlame->SetAbsAngles( vecAngles );
 ```
 
 ### Credits
-Thanks to Bryson for finding this bug and implementing it into Open Fortress
+Thanks to Bryson for finding this bug, fixing it and implementing it into Open Fortress
