@@ -32,7 +32,19 @@ $Compiler
 
 	}
 ```
-
+Next, locate your mod's **client.vpc** and add the following line inside `$Compiler`
+```
+		$SymbolVisibility				"hidden"
+```
+So it should look something like
+```
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	".\pf\vgui\main_menu;.\hl2;.\tf;.\tf\vgui;.\pf;.\pf\vgui;$SRCDIR\game\shared\Multiplayer;$SRCDIR\game\shared\tf;$SRCDIR\game\shared\pf;$BASE"
+		$PreprocessorDefinitions		"$BASE;PF2;PF2_CLIENT;GLOWS_ENABLE;USE_INVENTORY;VOTING_ENABLED;"
+		$SymbolVisibility				"hidden"
+	}
+```
 ## Finding the functions
 Next step is to a function/object dump of the Linux server binaries
 
