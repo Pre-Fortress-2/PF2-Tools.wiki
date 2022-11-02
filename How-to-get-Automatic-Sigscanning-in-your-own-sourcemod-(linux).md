@@ -6,9 +6,10 @@ By default, the Source SDK 2013 disables symbol names, causing all function name
 This is a problem because it makes getting the signatures of those functions MUCH more harder for plugin devs, but there is a very **VERY** simple solution
 
 ## Updating the .vpc files
-Change **2 lines of code** in 2 `.vpc` script files
+Change **3 lines of code** in 3 `.vpc` script files
 - ``vpc_scripts/source_linux_base_project.vpc``
 - ``vpc_scripts/source_posix_base.vpc``
+- ``client/<YOURMODNAME>/client_<YOURMODNAME>.vpc``
 
 Locate the lines that start with ``$SymbolVisibility`` and change *"hidden"* to **"default"** in **both** files
 
@@ -32,7 +33,7 @@ $Compiler
 
 	}
 ```
-Next, locate your mod's **client.vpc** and add the following line inside `$Compiler`
+Next, locate your mod's `client_<YOURMODNAME>.vpc` and add the following line inside `$Compiler`
 ```
 		$SymbolVisibility				"hidden"
 ```
@@ -45,6 +46,7 @@ So it should look something like
 		$SymbolVisibility				"hidden"
 	}
 ```
+This disables unneeded symbols for the client binaries.
 ## Finding the functions
 Next step is to a function/object dump of the Linux server binaries
 
