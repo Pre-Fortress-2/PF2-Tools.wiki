@@ -6,10 +6,9 @@ By default, the Source SDK 2013 disables symbol names, causing all function name
 This is a problem because it makes getting the signatures of those functions MUCH more harder for plugin devs, but there is a very **VERY** simple solution
 
 ## Updating the .vpc files
-Change **3 lines of code** in 3 `.vpc` script files
+Change **3 lines of code** in 2 `.vpc` script files
 - ``vpc_scripts/source_linux_base_project.vpc``
 - ``vpc_scripts/source_posix_base.vpc``
-- ``game/client/client_<YOURMODNAME>.vpc``
 
 Locate the lines that start with ``$SymbolVisibility`` and change *"hidden"* to **"default"** in **both** files
 
